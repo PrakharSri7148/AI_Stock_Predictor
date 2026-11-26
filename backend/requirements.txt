@@ -1,0 +1,30 @@
+# ---- Web framework ----
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+python-dotenv==1.0.1
+
+# ---- Data / market prices ----
+yfinance>=0.2.65          # older pins hit Yahoo's API with a JSONDecodeError
+curl_cffi>=0.7            # HTTP backend yfinance now uses to reach Yahoo
+pandas==2.2.3
+numpy==1.26.4
+
+# ---- News fetching / scraping ----
+requests==2.32.3
+beautifulsoup4==4.12.3
+lxml==5.3.0
+
+# ---- Machine learning ----
+tensorflow==2.16.2          # LSTM model (use tensorflow-macos on Apple Silicon if this fails)
+scikit-learn==1.5.2         # MinMaxScaler, train/test split, metrics
+joblib==1.4.2               # persist the fitted scaler as scaler.pkl
+
+# ---- Sentiment ----
+vaderSentiment==3.3.2       # lightweight fallback sentiment engine
+transformers==4.44.2        # FinBERT (ProsusAI/finbert)
+torch==2.4.1                # backend for transformers / FinBERT (PyTorch path)
+tf-keras==2.16.0            # Keras-2 shim so transformers imports cleanly beside Keras 3
+
+# ---- Database ----
+SQLAlchemy==2.0.35

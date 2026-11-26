@@ -1,0 +1,28 @@
+# ---- Python / backend ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# secrets & local config
+backend/.env
+frontend/.env
+
+# trained artifacts (regenerate with `python -m ml.train`)
+backend/models/saved_model/*
+!backend/models/saved_model/.gitkeep
+backend/models/scaler.pkl
+
+# database
+backend/database/*.db
+
+# ---- Node / frontend ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ---- misc ----
+.DS_Store
+*.log

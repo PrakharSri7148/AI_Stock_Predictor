@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-bg text-white font-sans antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Thin dark scrollbars to match the terminal aesthetic. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable component classes                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Glass card — subtle hairline border + blur. */
+  .card {
+    @apply rounded-xl border border-hairline bg-card/80 backdrop-blur-md;
+  }
+
+  /* Primary / ghost buttons. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5
+           text-sm font-semibold transition-all duration-150 ease-out
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary/90 hover:shadow-lg
+           hover:shadow-primary/20;
+  }
+  .btn-ghost {
+    @apply btn border border-hairline bg-white/[0.02] text-white hover:bg-white/[0.06];
+  }
+  .btn-up {
+    @apply btn bg-up text-black hover:bg-up/90;
+  }
+
+  /* Text input. */
+  .input {
+    @apply w-full rounded-lg border border-hairline bg-white/[0.03] px-4 py-2.5
+           text-sm text-white placeholder:text-muted
+           focus:outline-none focus:ring-2 focus:ring-primary/50
+           focus:border-primary/40 transition-colors duration-150;
+  }
+
+  /* Page fade-in wrapper (route transitions). */
+  .page-enter {
+    @apply animate-fade-in;
+  }
+}
+
+/* Skeleton shimmer block. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
